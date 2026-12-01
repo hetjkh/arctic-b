@@ -377,16 +377,22 @@ function StudioModel({ origin, interactive }: { origin: Vector3; interactive: bo
         ? object.material
         : [object.material];
 
-      object.castShadow = !materials.every(material => material.transparent && material.opacity < 0.5);
-      object.receiveShadow = true;
+      // Embed hero skips shadow casters entirely — biggest continuous GPU win.
+      if (interactive) {
+        object.castShadow = !materials.every(material => material.transparent && material.opacity < 0.5);
+        object.receiveShadow = true;
+      } else {
+        object.castShadow = false;
+        object.receiveShadow = false;
+      }
 
       for (const material of materials) {
-        if (material) fixMaterialTextures(material, Math.min(8, gl.capabilities.getMaxAnisotropy()));
+        if (material) fixMaterialTextures(material, Math.min(interactive ? 8 : 2, gl.capabilities.getMaxAnisotropy()));
       }
     });
 
     setModelReady(true);
-  }, [gl, origin, scene]);
+  }, [gl, interactive, origin, scene]);
 
   useEffect(() => {
     if (!animations.length) return;
@@ -406,19 +412,23 @@ function StudioModel({ origin, interactive }: { origin: Vector3; interactive: bo
     if (!animations.length) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = true;
-    const observer = interactive ? null : new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-    });
-    observer?.observe(gl.domElement);
+    const fps = interactive ? 12 : 6;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio > 0.12;
+      if (!visible) return;
+      mixer.update(1 / fps);
+      invalidate();
+    }, { threshold: [0, 0.12, 0.35, 0.7] });
+    observer.observe(gl.domElement);
 
-    // ~12fps animation clock — enough for doors/people without locking the GPU.
+    // Low-rate animation clock — enough for doors/people without locking the GPU.
     const id = window.setInterval(() => {
       if (!visible || document.hidden || reduced.matches) return;
-      mixer.update(1 / 12);
+      mixer.update(1 / fps);
       invalidate();
-    }, 1000 / 12);
+    }, 1000 / fps);
     return () => {
-      observer?.disconnect();
+      observer.disconnect();
       window.clearInterval(id);
     };
   }, [animations.length, gl, interactive, invalidate, mixer]);
@@ -432,7 +442,7 @@ function StudioModel({ origin, interactive }: { origin: Vector3; interactive: bo
         onPointerLeave={()=>setHovered(null)}
       />
       {interactive && modelReady && room==="services" ? <ServiceAnchors scene={scene} selected={service} hovered={hovered} onHover={setHovered} onSelect={id=>{if(!flying){setService(id);setHovered(null);}}} /> : null}
-      {modelReady ? <StudioLighting origin={origin} room={room} /> : null}
+      {modelReady ? <StudioLighting origin={origin} room={room} lite={!interactive} /> : null}
       {modelReady ? <RoomCamera object={scene} origin={origin} /> : null}
     </>
   );
@@ -449,14 +459,14 @@ function Scene({ origin, interactive }: { origin: Vector3; interactive: boolean 
       <Suspense fallback={null}>
         <StudioModel origin={origin} interactive={interactive} />
       </Suspense>
-      <StudioPostProcessing />
+      {interactive ? <StudioPostProcessing /> : null}
 
       <OrbitControls
         makeDefault
         enablePan={interactive && !flying}
         enableZoom={interactive && !flying}
         enableRotate={interactive && !flying}
-        enableDamping
+        enableDamping={interactive}
         dampingFactor={0.08}
         minDistance={0.6}
         maxDistance={28}
@@ -464,7 +474,7 @@ function Scene({ origin, interactive }: { origin: Vector3; interactive: boolean 
         rotateSpeed={0.55}
         zoomSpeed={0.7}
         panSpeed={0.55}
-        onChange={() => invalidate()}
+        onChange={() => { if (interactive) invalidate(); }}
       />
     </>
   );
@@ -527,7 +537,8 @@ export function ArcticbaseStudio({ embed = false, room }: { embed?: boolean; roo
   useEffect(() => {
     // Fullscreen mode locks body scroll. Embed (site hero) must not.
     if (!embed) document.documentElement.dataset.arcticbase = "1";
-    useGLTF.preload(MODEL_URL);
+    // Preload only after the hero decides to mount — avoids competing with first paint.
+    if (!embed) useGLTF.preload(MODEL_URL);
     return () => {
       delete document.documentElement.dataset.arcticbase;
     };
@@ -573,12 +584,12 @@ function ArcticbaseShell({
         <Canvas
           className="ab-canvas"
           style={embed ? { pointerEvents: "none" } : undefined}
-          dpr={[1, 1.25]}
+          dpr={embed ? [1, 1] : [1, 1.25]}
           frameloop="demand"
-          shadows={{ type: PCFShadowMap }}
+          shadows={embed ? false : { type: PCFShadowMap }}
           camera={{ position: [0, 1.6, 4], fov: 55, near: 0.08, far: 200 }}
           gl={{
-            antialias: true,
+            antialias: !embed,
             powerPreference: "high-performance",
             stencil: false,
             depth: true,
@@ -587,8 +598,12 @@ function ArcticbaseShell({
           onCreated={({ gl }) => {
             gl.outputColorSpace = SRGBColorSpace;
             gl.toneMapping = ACESFilmicToneMapping;
-            gl.toneMappingExposure = 1.1;
-            gl.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+            gl.toneMappingExposure = embed ? 1.18 : 1.1;
+            gl.setPixelRatio(Math.min(window.devicePixelRatio, embed ? 1 : 1.25));
+            if (embed) {
+              gl.shadowMap.enabled = false;
+              gl.shadowMap.autoUpdate = false;
+            }
           }}
         >
           <Scene origin={origin} interactive={!embed} />

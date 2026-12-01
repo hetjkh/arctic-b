@@ -8,25 +8,30 @@ export function ArcticCursor() {
 
   useEffect(() => {
     const el = dot.current;
-    if (!el || matchMedia("(hover: none), (pointer: coarse)").matches) return;
+    if (!el || matchMedia("(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
 
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
     let tx = x;
     let ty = y;
     let frame = 0;
+    let hideTimer = 0;
+    let scrolling = false;
 
     const paint = () => {
       frame = 0;
-      x += (tx - x) * 0.28;
-      y += (ty - y) * 0.28;
+      x += (tx - x) * 0.22;
+      y += (ty - y) * 0.22;
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (Math.abs(tx - x) > 0.2 || Math.abs(ty - y) > 0.2) {
+        frame = requestAnimationFrame(paint);
+      }
     };
 
     const move = (event: PointerEvent) => {
       tx = event.clientX;
       ty = event.clientY;
-      if (!frame) frame = requestAnimationFrame(paint);
+      if (!frame && !scrolling) frame = requestAnimationFrame(paint);
     };
 
     const over = (event: PointerEvent) => {
@@ -47,11 +52,24 @@ export function ArcticCursor() {
       if (label.current) label.current.textContent = kind;
     };
 
+    const onScroll = () => {
+      scrolling = true;
+      el.classList.add("is-scroll");
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        scrolling = false;
+        el.classList.remove("is-scroll");
+      }, 140);
+    };
+
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerover", over, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerover", over);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(hideTimer);
       cancelAnimationFrame(frame);
     };
   }, []);

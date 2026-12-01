@@ -1,28 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { disciplines } from "./data";
 import { ArcticPageLink } from "./page-link";
 
 export function CapabilityFlow() {
   const [active, setActive] = useState(0);
-  const rail = useRef<HTMLUListElement>(null);
+  const current = disciplines[active] ?? disciplines[0];
 
   return (
     <div className="ab-cap-flow">
       <div className="ab-cap-preview" aria-hidden="true">
-        {disciplines.map((item, index) => (
-          <div
-            key={item.id}
-            className={`ab-cap-preview-frame${index === active ? " is-active" : ""}`}
-          >
-            <Image src={item.image} alt="" fill sizes="(max-width: 900px) 70vw, 36vw" />
-          </div>
-        ))}
+        <div className="ab-cap-preview-frame is-active" key={current.id}>
+          <Image
+            src={current.image}
+            alt=""
+            fill
+            sizes="(max-width: 900px) 70vw, 36vw"
+            priority={active === 0}
+          />
+        </div>
       </div>
 
-      <ul className="ab-cap-list" ref={rail}>
+      <ul className="ab-cap-list">
         {disciplines.map((item, index) => (
           <li key={item.id}>
             <ArcticPageLink
