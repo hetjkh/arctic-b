@@ -19,7 +19,7 @@ export const disciplines = [
     title: "Web & App",
     line: "Digital experiences with a point of view.",
     text: "We design and build websites, shops and apps that feel effortless to use and give your brand room to speak.",
-    image: "/images/arcticbase/reference/digital-atelier.webp",
+    image: "/images/arcticbase/editorial/atelier-light.jpg",
     offers: ["Website design & development", "Web & mobile apps", "E-commerce", "Ongoing support"],
   },
   {

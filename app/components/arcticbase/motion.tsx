@@ -101,7 +101,6 @@ export function ArcticMotion() {
       }
     });
 
-    // Soft parallax only on desktop — scrubbed transforms are expensive on mobile.
     if (matchMedia("(min-width: 900px)").matches) {
       q("[data-ab-parallax]").forEach(frame => {
         const image = frame.querySelector("img") ?? frame;
@@ -120,25 +119,25 @@ export function ArcticMotion() {
           },
         );
       });
-
-      q("[data-ab-expand]").forEach(frame => {
-        gsap.fromTo(
-          frame,
-          { clipPath: "inset(8% 12% 8% 12%)", scale: 0.96 },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: frame,
-              start: "top 80%",
-              end: "top 30%",
-              scrub: 0.35,
-            },
-          },
-        );
-      });
     }
+
+    q("[data-ab-expand]").forEach(frame => {
+      gsap.fromTo(
+        frame,
+        { clipPath: "inset(8% 10% 8% 10%)", scale: 0.97 },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: frame,
+            start: "top 85%",
+            end: "top 35%",
+            scrub: 0.35,
+          },
+        },
+      );
+    });
 
     q(".ab-cap-row").forEach((row, index) => {
       gsap.from(row, {

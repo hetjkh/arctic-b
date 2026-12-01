@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import localFont from "next/font/local";
+import { Inter, Nunito } from "next/font/google";
 import { ArcticShell } from "../components/arcticbase/shell";
 
-const display = localFont({
-  src: "../../public/fonts/dm-sans.ttf",
-  weight: "400",
+/** Matches Naya's Helvetica Neue Thin / Ultra Light look. */
+const display = Inter({
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400"],
   variable: "--font-ab-display",
   display: "swap",
 });
 
-const serif = localFont({
-  src: "../../public/fonts/dm-serif-display-italic.ttf",
-  weight: "400",
-  style: "italic",
+/** Soft rounded accent close to Naya's Carl Brown lettering. */
+const accent = Nunito({
+  subsets: ["latin"],
+  weight: ["300", "400", "600"],
   variable: "--font-ab-serif",
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function ArcticbaseLayout({ children }: { children: ReactNode }) {
   return (
-    <div className={`${display.variable} ${serif.variable}`}>
+    <div className={`${display.variable} ${accent.variable}`}>
       <ArcticShell>{children}</ArcticShell>
     </div>
   );
