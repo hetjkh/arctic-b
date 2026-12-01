@@ -151,39 +151,17 @@ export function ArcticMotion() {
       });
     });
 
-    q("[data-ab-work-rail]").forEach(pin => {
-      const track = pin.querySelector<HTMLElement>(".ab-work-track");
-      if (!track) return;
-      const cards = Array.from(track.children) as HTMLElement[];
-      if (cards.length < 2) return;
-
-      const measure = () => Math.max(0, track.scrollWidth - pin.clientWidth);
-      const tween = gsap.to(track, {
-        x: () => -measure(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: pin,
-          start: "top top+=72",
-          end: () => `+=${measure() + window.innerHeight * 0.25}`,
-          scrub: true,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          fastScrollEnd: true,
-        },
-      });
-
-      gsap.from(cards, {
-        y: 24,
-        opacity: 0.4,
-        duration: 0.55,
-        stagger: 0.04,
+    // Work rail is native horizontal scroll — no pin spacer (that caused the black void).
+    q("[data-ab-work-rail] .ab-work-card").forEach((card, index) => {
+      gsap.from(card, {
+        y: 20,
+        opacity: 0.35,
+        duration: 0.5,
+        delay: Math.min(index * 0.04, 0.2),
         ease: "power2.out",
         clearProps: "transform,opacity",
-        scrollTrigger: { trigger: pin, start: "top 85%", once: true, fastScrollEnd: true },
+        scrollTrigger: { trigger: card, start: "top 92%", once: true, fastScrollEnd: true },
       });
-
-      cleanups.push(() => tween.scrollTrigger?.kill());
     });
 
     q("[data-ab-marquee]").forEach(marquee => {

@@ -108,23 +108,53 @@ export function ArcticHomePage() {
         </div>
       </section>
 
-      <section className="ab-atmosphere" aria-labelledby="ab-atmosphere-title">
-        <div className="ab-image ab-atmosphere-media" data-ab-image>
-          <Image
-            src="/images/arcticbase/editorial/atmosphere-light.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-          />
-        </div>
-        <div className="ab-shell ab-atmosphere-copy">
-          <p className="ab-kicker" data-ab-fade>Process</p>
-          <h2 id="ab-atmosphere-title" className="ab-display" data-ab-text>
-            From quiet brief to <em>full bloom.</em>
-          </h2>
-          <p className="ab-lede" data-ab-fade>
-            We listen once, then build with clarity — identity, product, film and launch moving as one.
-          </p>
+      <section className="ab-section ab-process" aria-labelledby="ab-atmosphere-title">
+        <div className="ab-shell ab-process-grid">
+          <div className="ab-process-copy">
+            <p className="ab-kicker" data-ab-fade>Process</p>
+            <h2 id="ab-atmosphere-title" className="ab-display ab-display--stack" data-ab-text>
+              <span>From quiet</span>
+              <span>brief to</span>
+              <em>full bloom.</em>
+            </h2>
+            <p className="ab-lede" data-ab-fade>
+              We listen once, then build with clarity — identity, product, film and launch moving as one.
+            </p>
+            <ol className="ab-process-steps">
+              {[
+                { title: "Listen", text: "A tight brief. The feeling, the constraint, the audience." },
+                { title: "Shape", text: "Direction, systems and prototypes that can hold the idea." },
+                { title: "Craft", text: "Design, build and motion finished with one studio hand." },
+                { title: "Launch", text: "Ship clean, then stay close while it finds its audience." },
+              ].map((step, index) => (
+                <li key={step.title} data-ab-reveal>
+                  <span className="ab-cap-index">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="ab-process-visual" data-ab-image>
+            <div className="ab-image ab-process-frame">
+              <Image
+                src="/images/arcticbase/editorial/atmosphere-light.jpg"
+                alt="Volumetric light beams in a dark studio atmosphere"
+                fill
+                sizes="(max-width: 900px) 92vw, 48vw"
+              />
+            </div>
+            <div className="ab-image ab-process-frame ab-process-frame--secondary" data-ab-reveal>
+              <Image
+                src="/images/arcticbase/editorial/form-light.jpg"
+                alt="Glacial glass form"
+                fill
+                sizes="(max-width: 900px) 70vw, 28vw"
+              />
+            </div>
+          </div>
         </div>
       </section>
 

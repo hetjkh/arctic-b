@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Inter, Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import { ArcticShell } from "../components/arcticbase/shell";
 
-/** Matches Naya's Helvetica Neue Thin / Ultra Light look. */
-const display = Inter({
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400"],
+/** Switzer Thin ≈ Helvetica Neue Thin used on Naya Studio. */
+const display = localFont({
+  src: [
+    { path: "../../public/fonts/switzer/switzer-100.woff2", weight: "100", style: "normal" },
+    { path: "../../public/fonts/switzer/switzer-200.woff2", weight: "200", style: "normal" },
+    { path: "../../public/fonts/switzer/switzer-300.woff2", weight: "300", style: "normal" },
+    { path: "../../public/fonts/switzer/switzer-300.woff2", weight: "400", style: "normal" },
+  ],
   variable: "--font-ab-display",
   display: "swap",
 });
 
-/** Soft rounded accent close to Naya's Carl Brown lettering. */
-const accent = Nunito({
-  subsets: ["latin"],
-  weight: ["300", "400", "600"],
+/** Soft accent for emphasized words (Carl Brown role on Naya). */
+const accent = localFont({
+  src: [
+    { path: "../../public/fonts/switzer/switzer-300.woff2", weight: "300", style: "normal" },
+    { path: "../../public/fonts/switzer/switzer-300.woff2", weight: "400", style: "normal" },
+  ],
   variable: "--font-ab-serif",
   display: "swap",
 });
@@ -27,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function ArcticbaseLayout({ children }: { children: ReactNode }) {
   return (
-    <div className={`${display.variable} ${accent.variable}`}>
+    <div className={`${display.variable} ${accent.variable} ${display.className}`}>
       <ArcticShell>{children}</ArcticShell>
     </div>
   );
