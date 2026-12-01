@@ -268,7 +268,8 @@ export function ArcticMotion() {
     return () => {
       cleanups.forEach(fn => fn());
       ScrollTrigger.getAll().forEach(trigger => {
-        if (root.contains(trigger.trigger)) trigger.kill();
+        const node = trigger.trigger;
+        if (node && root.contains(node)) trigger.kill();
       });
     };
   }, [pathname]);
