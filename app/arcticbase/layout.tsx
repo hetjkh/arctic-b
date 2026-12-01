@@ -1,26 +1,23 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import localFont from "next/font/local";
+import { Cormorant, Manrope } from "next/font/google";
 import { ArcticShell } from "../components/arcticbase/shell";
 
-/** Switzer Thin ≈ Helvetica Neue Thin used on Naya Studio. */
-const display = localFont({
-  src: [
-    { path: "../../public/fonts/switzer/switzer-100.woff2", weight: "100", style: "normal" },
-    { path: "../../public/fonts/switzer/switzer-200.woff2", weight: "200", style: "normal" },
-    { path: "../../public/fonts/switzer/switzer-300.woff2", weight: "300", style: "normal" },
-    { path: "../../public/fonts/switzer/switzer-300.woff2", weight: "400", style: "normal" },
-  ],
+/**
+ * Same pairing as https://arctic-ashy.vercel.app/
+ * Manrope = geometric Gilroy-style display/body; Cormorant = italic accents.
+ */
+const display = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-ab-display",
   display: "swap",
 });
 
-/** Soft accent for emphasized words (Carl Brown role on Naya). */
-const accent = localFont({
-  src: [
-    { path: "../../public/fonts/switzer/switzer-300.woff2", weight: "300", style: "normal" },
-    { path: "../../public/fonts/switzer/switzer-300.woff2", weight: "400", style: "normal" },
-  ],
+const accent = Cormorant({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-ab-serif",
   display: "swap",
 });

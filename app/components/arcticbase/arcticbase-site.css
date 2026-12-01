@@ -20,16 +20,16 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
   --ab-muted: #b2b8d0;
   --ab-accent: #cbb9ff;
   --ab-line: #343b56;
-  --ab-display: var(--font-ab-display), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --ab-serif: var(--font-ab-serif), var(--font-ab-display), "Helvetica Neue", Arial, sans-serif;
+  --ab-display: var(--font-ab-display), Manrope, Gilroy, "Helvetica Neue", Arial, sans-serif;
+  --ab-serif: var(--font-ab-serif), Cormorant, Georgia, serif;
   --ab-gutter: clamp(1rem, 4vw, 4rem);
   --ab-section-space: clamp(2.5rem, 5vw, 4.5rem);
   min-height: 100dvh;
   background: var(--ab-bg);
   color: var(--ab-ink);
-  font-family: var(--ab-display), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--ab-display), Manrope, Gilroy, Arial, sans-serif;
   font-weight: 400;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color-scheme: dark;
 }
 
@@ -278,10 +278,11 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 .ab-display {
   color: var(--ab-ink);
   font-family: var(--ab-display);
-  font-size: clamp(3.4rem, 8.8vw, 7.2rem);
-  font-weight: 200;
-  line-height: 0.86;
-  letter-spacing: -0.045em;
+  font-size: clamp(3.6rem, 9.2vw, 7.8rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
 }
 
 .ab-kicker + .ab-display {
@@ -291,27 +292,28 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 .ab-display em {
   color: var(--ab-accent);
   font-family: var(--ab-serif);
-  font-size: 1em;
-  font-style: normal;
-  font-weight: 300;
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 500;
   letter-spacing: -0.04em;
+  text-transform: none;
 }
 
 .ab-display--large {
-  font-size: clamp(3.8rem, 10.5vw, 9rem);
-  font-weight: 200;
-  line-height: 0.82;
+  font-size: clamp(4rem, 11vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.84;
 }
 
 .ab-display--compact {
-  font-size: clamp(3.1rem, 7vw, 5.6rem);
-  font-weight: 200;
+  font-size: clamp(3.2rem, 7.4vw, 6rem);
+  font-weight: 700;
 }
 
 .ab-lede {
   max-width: 38rem;
   color: var(--ab-muted);
-  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
   font-weight: 400;
   line-height: 1.45;
 }
@@ -395,26 +397,33 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 
 .ab-manifesto {
   margin: 0;
-  max-width: 11ch;
+  max-width: 12ch;
   color: var(--ab-ink);
   font-family: var(--ab-display);
-  font-size: clamp(3.8rem, 11vw, 9.5rem);
-  font-weight: 200;
-  line-height: 0.82;
-  letter-spacing: -0.045em;
+  font-size: clamp(4rem, 11.5vw, 10rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
 }
 
 .ab-manifesto-line {
   display: block;
 }
 
+.ab-manifesto-line--accent {
+  text-transform: none;
+}
+
 .ab-manifesto-line--accent em,
 .ab-display--stack em {
   color: var(--ab-accent);
   font-family: var(--ab-serif);
-  font-style: normal;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+  font-size: 1.12em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-transform: none;
 }
 
 .ab-display--stack {
@@ -465,7 +474,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
   gap: 1.35rem;
   padding-inline: 1.35rem;
   color: var(--ab-ink);
-  font: 200 clamp(1.55rem, 3.4vw, 2.75rem) / 1 var(--ab-display);
+  font: 700 clamp(1.85rem, 4vw, 3.2rem) / 1 var(--ab-display); text-transform: uppercase;
   letter-spacing: -0.03em;
   white-space: nowrap;
   text-transform: none;
@@ -567,7 +576,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 }
 
 .ab-cap-title {
-  font: 200 clamp(1.9rem, 3.8vw, 3.4rem) / 1.02 var(--ab-display);
+  font: 700 clamp(2.2rem, 4.4vw, 3.8rem) / 1.02 var(--ab-display);
   letter-spacing: -0.03em;
 }
 
@@ -696,7 +705,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 
 .ab-work-meta h3 {
   margin: 0;
-  font: 200 clamp(1.8rem, 3.4vw, 3rem) / 1.02 var(--ab-display);
+  font: 700 clamp(2.1rem, 4vw, 3.4rem) / 1.02 var(--ab-display);
   letter-spacing: -0.03em;
 }
 
@@ -737,7 +746,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 
 .ab-principle h3 {
   margin: 0;
-  font: 200 clamp(1.85rem, 3.2vw, 2.9rem) / 1.05 var(--ab-display);
+  font: 700 clamp(2.1rem, 3.8vw, 3.3rem) / 1.05 var(--ab-display);
   letter-spacing: -0.03em;
 }
 
@@ -761,7 +770,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
   padding: .7rem 0;
   border-bottom: 1px solid var(--ab-line);
   color: var(--ab-ink);
-  font: 200 clamp(1.75rem, 3.4vw, 3.1rem)/1.05 var(--ab-display);
+  font: 700 clamp(2rem, 4vw, 3.5rem)/1.05 var(--ab-display);
   letter-spacing: -0.03em;
   transition: color 160ms ease;
 }
@@ -829,7 +838,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 .ab-project-caption h3,
 .ab-editorial-grid h3 {
   color: var(--ab-ink);
-  font: 200 clamp(1.8rem, 3.4vw, 3.1rem)/1.03 var(--ab-display);
+  font: 700 clamp(2.1rem, 4vw, 3.5rem)/1.03 var(--ab-display);
   letter-spacing: -0.03em;
 }
 
@@ -903,7 +912,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 
 .ab-process-steps h3 {
   margin: 0;
-  font: 200 clamp(1.7rem, 3vw, 2.6rem) / 1.1 var(--ab-display);
+  font: 700 clamp(2rem, 3.6vw, 3rem) / 1.1 var(--ab-display);
   letter-spacing: -0.03em;
 }
 
@@ -969,7 +978,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 
 .ab-voice-card h3 {
   margin: 0;
-  font: 200 clamp(1.9rem, 3.2vw, 2.8rem) / 1.05 var(--ab-display);
+  font: 700 clamp(2.15rem, 3.8vw, 3.2rem) / 1.05 var(--ab-display);
   letter-spacing: -0.03em;
 }
 
@@ -981,7 +990,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 .ab-voice-card .ab-voice-quote {
   margin: 0;
   color: var(--ab-ink);
-  font: 300 clamp(1.2rem, 1.9vw, 1.55rem) / 1.35 var(--ab-serif);
+  font: italic 500 clamp(1.35rem, 2.2vw, 1.75rem) / 1.35 var(--ab-serif);
 }
 
 .ab-voice-card p {
@@ -1091,8 +1100,8 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 }
 
 .ab-route-copy .ab-display {
-  font-size: clamp(3.5rem, 9vw, 7.5rem);
-  font-weight: 200;
+  font-size: clamp(3.8rem, 9.5vw, 8rem);
+  font-weight: 700;
 }
 
 .ab-route-copy .ab-display em {
@@ -1165,7 +1174,7 @@ html:has(.ab-site) :is(.so, .ck, .section-overlaps, .ww-header) {
 
 .ab-service-copy h3 {
   color: var(--ab-ink);
-  font: 200 clamp(2.8rem, 5.8vw, 5rem)/.9 var(--ab-display);
+  font: 700 clamp(3.2rem, 6.5vw, 5.8rem)/.9 var(--ab-display); text-transform: uppercase;
   letter-spacing: -0.03em;
 }
 
