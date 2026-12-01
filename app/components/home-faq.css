@@ -1,0 +1,156 @@
+.e-faq {
+  position: relative;
+  z-index: 9;
+  --e-surface: #f7f4eb;
+  margin-top: 0;
+  padding: calc(var(--tear, 70px)) 0 100px;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, #f7f4ebf2 0%, #f7f4ebe8 55%, #f7f4ebcc 100%),
+    url("/images/journey/mountains.webp") center 70% / cover no-repeat;
+}
+.e-faq::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--e-tear, var(--tear-size)) + 1px);
+  left: calc(-48px + var(--e-tear-x, 12px));
+  z-index: 2;
+  width: calc(100% + 96px);
+  height: var(--e-tear, var(--tear-size));
+  background: var(--e-surface);
+  -webkit-mask: url("/images/home/clientele-paper-tear.svg") center / 100% 100% no-repeat;
+  mask: url("/images/home/clientele-paper-tear.svg") center / 100% 100% no-repeat;
+  transform-origin: center bottom;
+  filter: var(--e-tear-face-shadow,
+    drop-shadow(0 -1px 0 color-mix(in srgb, var(--e-surface) 78%, #2a2118))
+    drop-shadow(-2px -3px 0 color-mix(in srgb, var(--e-surface) 88%, #fff8e9))
+    drop-shadow(0 -10px 18px #120e0a33));
+  pointer-events: none;
+}
+
+.e-faq-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: .55fr 1fr;
+  gap: clamp(40px, 6vw, 90px);
+  align-items: start;
+}
+
+.e-faq-intro .e-label {
+  color: #80715d;
+  margin-bottom: 22px;
+}
+
+.home-page .e-faq-intro h2 {
+  font-size: clamp(56px, 7vw, 110px);
+  line-height: .92;
+  letter-spacing: -.025em;
+}
+
+.e-faq-intro > p {
+  max-width: 18em;
+  margin-top: 22px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.4;
+  color: #6f6254;
+}
+
+.e-faq-intro .e-link, .e-faq-intro .n-panel-cta { margin-top: 28px; }
+
+.e-faq-list {
+  border-left: 1px solid #d5c7b66b;
+  padding-left: clamp(28px, 3.5vw, 48px);
+}
+
+.e-faq-list details {
+  border-bottom: 1px solid #d5c7b66b;
+}
+
+.e-faq-list details:first-child {
+  border-top: 1px solid #d5c7b66b;
+}
+
+.e-faq-list summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 22px 0;
+  cursor: pointer;
+  font: 400 clamp(18px, 1.5vw, 24px) / 1.25 var(--heading);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.e-faq-list summary::-webkit-details-marker { display: none; }
+
+.e-faq-mark {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.e-faq-mark::before,
+.e-faq-mark::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+.e-faq-mark::before {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.e-faq-mark::after {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.e-faq-list details[open] .e-faq-mark::after {
+  opacity: 0;
+  transform: translateX(-50%) scaleY(0);
+}
+
+.e-faq-list details > p {
+  max-width: 38em;
+  padding: 0 40px 24px 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #6f6254;
+}
+
+@media (max-width: 999px) {
+  .e-faq-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .e-faq-list {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .e-faq { padding: 50px 0 75px; }
+  .home-page .e-faq-intro h2 { font-size: clamp(48px, 14vw, 72px); }
+  .e-faq-list summary {
+    font-size: 18px;
+    padding-block: 18px;
+    gap: 16px;
+  }
+  .e-faq-list details > p {
+    font-size: 16px;
+    padding-right: 8px;
+  }
+}

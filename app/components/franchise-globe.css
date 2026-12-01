@@ -1,0 +1,293 @@
+/* Light globe — warm paper sea, terra hub, brass markets, soft sage links. */
+.f-globe {
+  --globe-sea: #f4ebe0;
+  --globe-hub: #8b5a2b;
+  --globe-market: #b8914f;
+  --globe-link: #6f8578;
+  --globe-glow: #d7c09a;
+  --globe-ink: #3d2d20;
+  --globe-muted: #8a7b66;
+  position: relative;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.f-globe-orbit,
+.f-globe-orbit-slow {
+  position: absolute;
+  inset: 6% 4% 18%;
+  border: 1px solid #c4a57440;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: f-globe-spin 48s linear infinite;
+}
+.f-globe-orbit-slow {
+  inset: 1% -2% 13%;
+  border-color: #6f857833;
+  border-style: dashed;
+  animation-duration: 72s;
+  animation-direction: reverse;
+}
+.f-globe-orbit::before,
+.f-globe-orbit-slow::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  right: 8%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--globe-market);
+  box-shadow: 0 0 14px #b8914f66;
+}
+
+.f-globe-stage {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 640px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  isolation: isolate;
+  border: 0;
+  background:
+    radial-gradient(circle at 50% 46%, #dcc3913d 0%, transparent 44%),
+    radial-gradient(circle at 50% 52%, #fffdf8 0%, transparent 70%);
+  overflow: visible;
+}
+
+.f-globe-stage canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity .5s;
+  background: transparent;
+  --globe-sea: #f4ebe0;
+  --globe-hub: #8b5a2b;
+  --globe-market: #b8914f;
+  --globe-link: #6f8578;
+  --globe-glow: #d7c09a;
+}
+.f-globe-stage canvas.is-ready { opacity: 1; }
+.f-globe-stage canvas.is-grabbing { cursor: grabbing; }
+.f-globe-stage canvas:focus-visible {
+  outline: 2px solid var(--globe-market);
+  outline-offset: 4px;
+}
+
+.f-globe-pin {
+  position: absolute;
+  z-index: 3;
+  bottom: anchor(top);
+  left: anchor(center);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  translate: -50% 0;
+  margin-bottom: 10px;
+  padding: 6px 11px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid #d6cab4;
+  background: #fffdf8f2;
+  color: var(--globe-ink);
+  box-shadow: 0 8px 22px #3d2d2014;
+  font: 600 11px/1 var(--body);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity .3s, background .3s, transform .3s, border-color .3s;
+}
+.f-globe-pin.is-hub,
+.f-globe-pin.is-on {
+  background: var(--globe-hub);
+  border-color: var(--globe-hub);
+  color: #fff8e9;
+}
+.f-globe-pin.is-hub {
+  top: anchor(bottom);
+  bottom: auto;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+/* Nudge nearby labels so country names sit on different sides of the dot. */
+.f-globe-pin[data-place="cairo"] { translate: -92% -12px; }
+.f-globe-pin[data-place="riyadh"] { translate: -6% -10px; }
+.f-globe-pin[data-place="mumbai"] { translate: -8% 6px; }
+.f-globe-pin[data-place="nairobi"] { translate: -78% 0; }
+.f-globe-pin[data-place="casablanca"] { translate: -90% 0; }
+.f-globe-pin[data-place="london"] { translate: -88% -8px; }
+.f-globe-pin[data-place="madrid"] { translate: -80% 10px; }
+.f-globe-pin[data-place="berlin"] { translate: -12% -16px; }
+.f-globe-pin[data-place="prague"] { translate: -86% 10px; }
+.f-globe-pin[data-place="vienna"] { translate: -8% 12px; }
+.f-globe-pin[data-place="zurich"] { translate: -92% 8px; }
+.f-globe-pin[data-place="stockholm"] { translate: -30% -18px; }
+.f-globe-pin[data-place="moscow"] { translate: -10% -6px; }
+.f-globe-pin[data-place="singapore"] { translate: -88% 8px; }
+.f-globe-pin[data-place="kualalumpur"] { translate: -8% 12px; }
+.f-globe-pin[data-place="hongkong"] { translate: -8% -14px; }
+.f-globe-pin[data-place="beijing"] { translate: -82% -8px; }
+.f-globe-pin[data-place="newyork"] { translate: -86% -10px; }
+.f-globe-pin[data-place="toronto"] { translate: -8% 10px; }
+.f-globe-pin[data-place="saopaulo"] { translate: -84% 0; }
+.f-globe-pin[data-place="buenosaires"] { translate: -16% 10px; }
+.f-globe-pin[data-place="auckland"] { translate: -12% -8px; }
+.f-globe-pin.is-on { transform: translateY(-2px); }
+.f-globe-pin.is-link {
+  background: #f4f7f5f0;
+  border-color: #b7c6bc;
+  color: #355145;
+}
+.f-globe-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--globe-market);
+  box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  animation: f-globe-pulse 2.2s ease-out infinite;
+}
+.f-globe-pin.is-on .f-globe-pulse { animation-duration: 1.4s; }
+.f-globe-pin.is-hub .f-globe-pulse,
+.f-globe-pin.is-on .f-globe-pulse { background: #fff8e9; }
+.f-globe-pin.is-link .f-globe-pulse { background: var(--globe-link); }
+
+.f-globe-arc {
+  position: absolute;
+  z-index: 2;
+  bottom: anchor(top);
+  left: anchor(center);
+  translate: -50% 0;
+  margin-bottom: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fffdf8f2;
+  border: 1px solid #d6cab4;
+  box-shadow: 0 4px 14px #3d2d2012;
+  color: var(--globe-hub);
+  font: 600 9px/1 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity .3s, background .3s;
+}
+.f-globe-arc.is-on {
+  background: var(--globe-market);
+  border-color: var(--globe-market);
+  color: #fff8e9;
+}
+
+.f-globe-legend {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: baseline;
+  padding: 12px 18px;
+  border: 1px solid #d6cab4;
+  border-radius: 999px;
+  background: #fffdf8eb;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px #3d2d2012;
+  color: var(--globe-ink);
+}
+.f-globe-legend-kicker {
+  grid-column: 1 / -1;
+  font: 500 9px/1 var(--body);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--globe-muted);
+}
+.f-globe-legend strong {
+  font: 400 22px/1 var(--heading);
+  letter-spacing: .04em;
+  color: var(--globe-hub);
+}
+.f-globe-legend span:last-child {
+  font: 300 13px/1.2 var(--body);
+  color: #6a5d4c;
+}
+
+.f-globe-keys {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 11px/1 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--globe-muted);
+}
+.f-globe-keys li { display: inline-flex; align-items: center; gap: 8px; }
+.f-globe-keys i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--globe-market);
+}
+.f-globe-keys i.is-hub { background: var(--globe-hub); box-shadow: 0 0 10px #8b5a2b33; }
+.f-globe-keys i.is-link { background: var(--globe-link); }
+
+.f-globe-fallback { display: none; }
+.f-globe-stage.is-unavailable canvas { display: none; }
+.f-globe-stage.is-unavailable .f-globe-fallback {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--globe-muted);
+}
+.f-globe-stage.is-unavailable .f-globe-pin,
+.f-globe-stage.is-unavailable .f-globe-arc { display: none; }
+
+@keyframes f-globe-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 40%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+@keyframes f-globe-spin { to { transform: rotate(360deg); } }
+
+@supports not (anchor-name: --cobe-dubai) {
+  .f-globe-pin,
+  .f-globe-arc {
+    position: absolute;
+    opacity: 0 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .f-globe-stage { width: min(100%, 520px); }
+  .f-globe-orbit { inset: 8% 6% 20%; }
+  .f-globe-orbit-slow { inset: 2% 0 14%; }
+}
+
+@media (max-width: 600px) {
+  .f-globe-stage { width: min(100%, 420px); }
+  .f-globe-pin { font-size: 10px; padding: 4px 8px; }
+  .f-globe-arc { display: none; }
+  .f-globe-keys { gap: 10px 16px; font-size: 10px; }
+  .f-globe-legend { border-radius: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-globe-pulse,
+  .f-globe-orbit,
+  .f-globe-orbit-slow { animation: none; }
+  .f-globe-stage canvas { transition: none; }
+}
